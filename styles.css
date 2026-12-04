@@ -60,6 +60,69 @@ h2 { font-size: clamp(2.35rem, 4vw, 4rem); }
 .details svg { width: 29px; height: 29px; fill: none; stroke: #396157; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
 h3 { font-size: 1.1875rem; line-height: 1.25; margin-block: 18px 10px; }
 .details p { color: var(--muted); font-size: 1rem; }
+.content-section { padding-block: 80px; }
+.content-section h2 + p { margin-top: 20px; }
+.content-section p, .content-section li { color: var(--muted); }
+.lesson { align-items: center; }
+.section-photo { width: 100%; height: auto; border-radius: 4px; }
+.municipal-project .section-photo { margin-top: 24px; }
+.curriculum { background: var(--green); color: var(--paper); }
+.curriculum p, .curriculum li { color: #efeadf; }
+.pricing { background: #eeeae0; }
+.lesson, .municipal-project, .pricing-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 6vw, 76px);
+}
+.curriculum-accordion { margin-top: 36px; border-bottom: 1px solid #edc38a70; }
+.curriculum-accordion details { border-top: 1px solid #edc38a70; }
+.municipal-project > div + div { border-top: 1px solid #a8997b; }
+.curriculum-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 20px;
+  color: var(--paper);
+  font-size: clamp(1.3rem, 2.65vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.2;
+  list-style: none;
+  cursor: pointer;
+}
+.curriculum-accordion summary::-webkit-details-marker { display: none; }
+.curriculum-accordion summary:hover { color: var(--gold); }
+.curriculum-accordion summary:focus-visible { outline-color: var(--gold); }
+.curriculum-accordion .curriculum-toggle {
+  display: grid;
+  position: relative;
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  color: var(--gold);
+}
+.curriculum-toggle::before, .curriculum-toggle::after {
+  content: "";
+  position: absolute;
+  width: 1.125rem;
+  height: 2px;
+  background: currentColor;
+}
+.curriculum-toggle::after { transform: rotate(90deg); }
+.curriculum-accordion details[open] .curriculum-toggle::after { display: none; }
+.curriculum-accordion details ul { padding-bottom: 24px; }
+.content-section ul { margin: 0; padding-left: 1.25em; line-height: 1.55; }
+.content-section li + li { margin-top: 8px; }
+.pricing-inner { align-items: center; }
+.pricing-inner p + p { margin-top: 10px; }
+.offer {
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid #cec6b7;
+  border-radius: 4px;
+  background: var(--paper);
+}
+.offer .installment { color: var(--green); font-size: clamp(1.5rem, 3.5vw, 2.75rem); line-height: 1.15; }
+.offer .discount { color: var(--green); font-size: .875rem; font-weight: 700; }
 .history { background: var(--green); color: var(--paper); padding-block: 80px; }
 .history-inner { display: grid; grid-template-columns: 1.8fr 1fr; align-items: end; gap: clamp(28px, 7vw, 96px); }
 .history h2 { font-size: clamp(2rem, 3.55vw, 3.4rem); }
@@ -88,8 +151,8 @@ footer { background: var(--green); padding-block: 23px; border-top: 1px solid #b
   .hero::after { background: linear-gradient(180deg, #062a26b8, transparent 135px, #062a26a6 245px, var(--deep) 365px); }
   .hero-copy { padding-block: 194px 46px; }
   h1 { font-size: clamp(2.55rem, 9vw, 3.65rem); }
-  .audience, .history-inner, .registration { grid-template-columns: 1fr; }
-  .audience, .program, .history, .registration { padding-block: 52px; }
+  .audience, .history-inner, .registration, .lesson, .municipal-project, .pricing-inner { grid-template-columns: 1fr; }
+  .audience, .program, .history, .registration, .content-section { padding-block: 52px; }
   .details { margin-top: 26px; }
   .details article { padding: 18px 12px 0; }
 }
@@ -99,4 +162,23 @@ footer { background: var(--green); padding-block: 23px; border-top: 1px solid #b
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: enter-content 550ms ease-out; }
+  .section-entered:not(.program), .program.section-entered h2 { animation: enter-content 450ms ease-out; }
+  .details .topic-visible { animation: enter-topic 220ms ease-out var(--topic-delay, 0ms) backwards; }
+  .details .topic-visible:focus-within { animation: none; }
+  .curriculum-accordion details[open] ul { animation: enter-content 240ms ease-out; }
+  .button { transition: background-color 180ms ease, transform 180ms ease; }
+  .button:not(:disabled):hover { transform: translateY(-2px); }
+  .button:not(:disabled):active { transform: translateY(0); }
+  .nav-links a, .curriculum-accordion summary { transition: color 180ms ease; }
+}
+@keyframes enter-content {
+  from { opacity: .82; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes enter-topic {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
